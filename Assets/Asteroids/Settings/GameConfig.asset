@@ -18,6 +18,6 @@ MonoBehaviour:
   largeAsteroidPrefab: {fileID: 3998622527819390898, guid: 33b11348f84c4624cb77ff016ccbc06a, type: 3}
   mediumAsteroidPrefab: {fileID: 736852671545881435, guid: 823c10affb62c1c46b11d5552fa6a375, type: 3}
   smallAsteroidPrefab: {fileID: 736852671545881435, guid: de95f32d206566149a4326346e5015ec, type: 3}
-  largeAsteroidRadius: 1.5
-  mediumAsteroidRadius: 1
-  smallAsteroidRadius: 0.5
+  largeAsteroidRadius: 0.8
+  mediumAsteroidRadius: 0.4
+  smallAsteroidRadius: 0.2

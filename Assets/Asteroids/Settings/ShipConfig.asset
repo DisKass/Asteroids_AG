@@ -19,4 +19,6 @@ MonoBehaviour:
   bulletLifetime: 2
   bulletPrefab: {fileID: 5879187092238218876, guid: ee3b901640183514285de0b56621b477, type: 3}
   invulnerabilityTime: 2
+  shipRadius: 0.2
+  bulletRadius: 0.1
   prefab: {fileID: 7021112288737352891, guid: eb907acbe86c9d44dad5d8fa0ed70b2c, type: 3}

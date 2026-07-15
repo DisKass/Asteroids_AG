@@ -26,5 +26,15 @@ namespace Asteroids.Views
             // Automatically clear state when returned to pool or disabled
             Deinitialize();
         }
+
+        protected virtual void OnDrawGizmos()
+        {
+            if (IsInitialized && !Entity.IsDisposed() && Entity.Has<Asteroids.ECS.CollisionRadiusComponent>())
+            {
+                float radius = Entity.GetComponent<Asteroids.ECS.CollisionRadiusComponent>().radius;
+                Gizmos.color = Color.green;
+                Gizmos.DrawWireSphere(transform.position, radius);
+            }
+        }
     }
 }
