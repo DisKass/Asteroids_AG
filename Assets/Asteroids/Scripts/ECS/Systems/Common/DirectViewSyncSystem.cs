@@ -6,11 +6,11 @@ namespace Asteroids.ECS
     public class DirectViewSyncSystem : ISystem
     {
         public World World { get; set; }
-        private Filter filter;
+        private Filter syncFilter;
 
         public void OnAwake()
         {
-            filter = World.Filter
+            syncFilter = World.Filter
                 .With<PositionComponent>()
                 .With<RotationComponent>()
                 .With<TransformRefComponent>()
@@ -19,7 +19,7 @@ namespace Asteroids.ECS
 
         public void OnUpdate(float deltaTime)
         {
-            foreach (var entity in filter)
+            foreach (var entity in syncFilter)
             {
                 ref var pos = ref entity.GetComponent<PositionComponent>();
                 ref var rot = ref entity.GetComponent<RotationComponent>();

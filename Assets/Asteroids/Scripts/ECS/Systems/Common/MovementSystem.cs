@@ -6,11 +6,11 @@ namespace Asteroids.ECS
     public class MovementSystem : ISystem
     {
         public World World { get; set; }
-        private Filter filter;
+        private Filter movableFilter;
 
         public void OnAwake()
         {
-            filter = World.Filter
+            movableFilter = World.Filter
                 .With<PositionComponent>()
                 .With<VelocityComponent>()
                 .Build();
@@ -18,7 +18,7 @@ namespace Asteroids.ECS
 
         public void OnUpdate(float deltaTime)
         {
-            foreach (var entity in filter)
+            foreach (var entity in movableFilter)
             {
                 ref var pos = ref entity.GetComponent<PositionComponent>();
                 ref var vel = ref entity.GetComponent<VelocityComponent>();
