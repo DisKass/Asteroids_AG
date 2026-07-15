@@ -1,4 +1,6 @@
 using Scellecs.Morpeh;
+using Asteroids.ECS;
+using Asteroids.Views;
 using UnityEngine;
 
 namespace Asteroids.Infrastructure
@@ -6,6 +8,7 @@ namespace Asteroids.Infrastructure
     public class GameInitializer : MonoBehaviour
     {
         [SerializeField] private GameConfig gameConfig;
+        [SerializeField] private ShipConfig shipConfig;
         
         private World world;
         private SystemsGroup systemsGroup;
@@ -17,6 +20,10 @@ namespace Asteroids.Infrastructure
             
             // Create a SystemsGroup to execute systems
             systemsGroup = world.CreateSystemsGroup();
+            
+            // Register systems
+            systemsGroup.AddSystem(new ShipSpawnSystem(shipConfig));
+            systemsGroup.AddSystem(new DirectViewSyncSystem());
             
             // Register the systems group in the World
             world.AddSystemsGroup(order: 0, systemsGroup);

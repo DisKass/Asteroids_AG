@@ -1,0 +1,17 @@
+using Scellecs.Morpeh;
+using UnityEngine;
+
+namespace Asteroids.Views
+{
+    public class EntityView : MonoBehaviour
+    {
+        public World World { get; private set; }
+        public Entity Entity { get; private set; }
+
+        public virtual void Initialize(World world, Entity entity)
+        {
+            World = world;
+            Entity = entity;
+        }
+    }
+}
