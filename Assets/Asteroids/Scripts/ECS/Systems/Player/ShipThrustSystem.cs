@@ -29,16 +29,16 @@ namespace Asteroids.ECS
             foreach (var entity in shipFilter)
             {
                 ref var input = ref entity.GetComponent<InputComponent>();
-                ref var rot = ref entity.GetComponent<RotationComponent>();
-                ref var vel = ref entity.GetComponent<VelocityComponent>();
+                ref var rotation = ref entity.GetComponent<RotationComponent>();
+                ref var velocity = ref entity.GetComponent<VelocityComponent>();
 
                 if (input.thrust > 0f)
                 {
                     // Calculate thrust vector (assuming 0 degrees points straight UP / (0,1))
-                    float angleRad = rot.angle * Mathf.Deg2Rad;
-                    Vector2 thrustDir = new Vector2(-Mathf.Sin(angleRad), Mathf.Cos(angleRad));
+                    float radians = rotation.angle * Mathf.Deg2Rad;
+                    Vector2 thrustDirection = new Vector2(-Mathf.Sin(radians), Mathf.Cos(radians));
                     
-                    vel.value += thrustDir * input.thrust * shipConfig.thrustPower * deltaTime;
+                    velocity.value += thrustDirection * input.thrust * shipConfig.thrustPower * deltaTime;
                 }
             }
         }

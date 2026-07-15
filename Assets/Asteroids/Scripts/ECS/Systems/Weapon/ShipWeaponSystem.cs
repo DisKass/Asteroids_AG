@@ -46,8 +46,8 @@ namespace Asteroids.ECS
             {
                 ref var input = ref entity.GetComponent<InputComponent>();
                 ref var gun = ref entity.GetComponent<GunComponent>();
-                ref var pos = ref entity.GetComponent<PositionComponent>();
-                ref var rot = ref entity.GetComponent<RotationComponent>();
+                ref var position = ref entity.GetComponent<PositionComponent>();
+                ref var rotation = ref entity.GetComponent<RotationComponent>();
 
                 // Cooldown logic
                 if (gun.cooldownTimer > 0)
@@ -58,7 +58,7 @@ namespace Asteroids.ECS
                 if (input.isShooting && gun.cooldownTimer <= 0f)
                 {
                     gun.cooldownTimer = gun.fireCooldown;
-                    SpawnBullet(pos.value, rot.angle);
+                    SpawnBullet(position.value, rotation.angle);
                 }
             }
         }
@@ -77,9 +77,9 @@ namespace Asteroids.ECS
             bulletEntity.AddComponent<RotationComponent>().angle = shipAngle;
 
             // Calculate velocity based on rotation (0 degrees is UP)
-            var rad = shipAngle * Mathf.Deg2Rad;
-            var dir = new Vector2(-Mathf.Sin(rad), Mathf.Cos(rad));
-            bulletEntity.AddComponent<VelocityComponent>().value = dir * shipConfig.bulletSpeed;
+            var radians = shipAngle * Mathf.Deg2Rad;
+            var direction = new Vector2(-Mathf.Sin(radians), Mathf.Cos(radians));
+            bulletEntity.AddComponent<VelocityComponent>().value = direction * shipConfig.bulletSpeed;
 
             // Instantiate/Get GameObject from pool and link it to the entity
             // Note: ViewBindingSystem will take over initialization since Deinitialize was called on release

@@ -21,14 +21,14 @@ namespace Asteroids.ECS
         {
             foreach (var entity in syncFilter)
             {
-                ref var pos = ref entity.GetComponent<PositionComponent>();
-                ref var rot = ref entity.GetComponent<RotationComponent>();
+                ref var position = ref entity.GetComponent<PositionComponent>();
+                ref var rotation = ref entity.GetComponent<RotationComponent>();
                 ref var transformRef = ref entity.GetComponent<TransformRefComponent>();
 
                 if (transformRef.value != null)
                 {
-                    transformRef.value.position = pos.value;
-                    transformRef.value.rotation = Quaternion.Euler(0, 0, rot.angle);
+                    transformRef.value.position = position.value;
+                    transformRef.value.rotation = Quaternion.Euler(0, 0, rotation.angle);
                 }
             }
         }

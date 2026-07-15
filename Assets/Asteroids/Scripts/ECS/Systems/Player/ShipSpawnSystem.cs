@@ -28,14 +28,14 @@ namespace Asteroids.ECS
             var entity = World.CreateEntity();
             
             // Add components to the entity
-            ref var pos = ref entity.AddComponent<PositionComponent>();
-            pos.value = Vector2.zero; // Start at center of the screen
+            ref var position = ref entity.AddComponent<PositionComponent>();
+            position.value = Vector2.zero; // Start at center of the screen
 
-            ref var rot = ref entity.AddComponent<RotationComponent>();
-            rot.angle = 0f;
+            ref var rotation = ref entity.AddComponent<RotationComponent>();
+            rotation.angle = 0f;
 
-            ref var vel = ref entity.AddComponent<VelocityComponent>();
-            vel.value = Vector2.zero;
+            ref var velocity = ref entity.AddComponent<VelocityComponent>();
+            velocity.value = Vector2.zero;
 
             entity.AddComponent<ShipTag>();
             entity.AddComponent<ScreenWrapTag>();
@@ -49,9 +49,9 @@ namespace Asteroids.ECS
             gun.fireCooldown = shipConfig.fireRate > 0f ? 1f / shipConfig.fireRate : 0.5f;
             gun.cooldownTimer = 0f;
 
-            ref var invul = ref entity.AddComponent<InvulnerabilityComponent>();
-            invul.duration = shipConfig.invulnerabilityTime;
-            invul.timer = shipConfig.invulnerabilityTime; // Start with active protection
+            ref var invulnerability = ref entity.AddComponent<InvulnerabilityComponent>();
+            invulnerability.duration = shipConfig.invulnerabilityTime;
+            invulnerability.timer = shipConfig.invulnerabilityTime; // Start with active protection
         }
 
         public void OnUpdate(float deltaTime)

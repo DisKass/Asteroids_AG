@@ -49,16 +49,16 @@ namespace Asteroids.ECS
             for (int i = 0; i < gameConfig.initialAsteroidsCount; i++)
             {
                 // Generate a random position away from the center (0,0) to not spawn on the player
-                Vector2 spawnPos;
+                Vector2 spawnPosition;
                 do
                 {
-                    spawnPos = new Vector2(
+                    spawnPosition = new Vector2(
                         Random.Range(-halfWidth, halfWidth),
                         Random.Range(-halfHeight, halfHeight)
                     );
-                } while (spawnPos.magnitude < 3f);
+                } while (spawnPosition.magnitude < 3f);
 
-                SpawnAsteroid(spawnPos, AsteroidSize.Large);
+                SpawnAsteroid(spawnPosition, AsteroidSize.Large);
             }
         }
 
@@ -93,21 +93,21 @@ namespace Asteroids.ECS
             var entity = World.CreateEntity();
 
             // Add components
-            ref var pos = ref entity.AddComponent<PositionComponent>();
-            pos.value = position;
+            ref var positionComponent = ref entity.AddComponent<PositionComponent>();
+            positionComponent.value = position;
 
-            ref var rot = ref entity.AddComponent<RotationComponent>();
-            rot.angle = Random.Range(0f, 360f);
+            ref var rotation = ref entity.AddComponent<RotationComponent>();
+            rotation.angle = Random.Range(0f, 360f);
 
-            ref var vel = ref entity.AddComponent<VelocityComponent>();
+            ref var velocity = ref entity.AddComponent<VelocityComponent>();
             // Generate random drift velocity vector
-            float angleRad = Random.Range(0f, 360f) * Mathf.Deg2Rad;
-            Vector2 driftDirection = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad));
+            float radians = Random.Range(0f, 360f) * Mathf.Deg2Rad;
+            Vector2 driftDirection = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
             float speed = Random.Range(gameConfig.minAsteroidSpeed, gameConfig.maxAsteroidSpeed);
-            vel.value = driftDirection * speed;
+            velocity.value = driftDirection * speed;
 
-            ref var ast = ref entity.AddComponent<AsteroidComponent>();
-            ast.size = size;
+            ref var asteroid = ref entity.AddComponent<AsteroidComponent>();
+            asteroid.size = size;
 
             ref var transformRef = ref entity.AddComponent<TransformRefComponent>();
             transformRef.value = asteroidInstance.transform;

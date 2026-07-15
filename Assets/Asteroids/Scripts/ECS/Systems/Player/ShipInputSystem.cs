@@ -28,10 +28,10 @@ namespace Asteroids.ECS
             foreach (var entity in shipFilter)
             {
                 ref var input = ref entity.GetComponent<InputComponent>();
-                ref var rot = ref entity.GetComponent<RotationComponent>();
+                ref var rotation = ref entity.GetComponent<RotationComponent>();
 
                 // Rotate ship (counter-clockwise is positive angle in Unity 2D)
-                rot.angle -= input.rotation * shipConfig.rotationSpeed * deltaTime;
+                rotation.angle -= input.rotation * shipConfig.rotationSpeed * deltaTime;
             }
         }
 

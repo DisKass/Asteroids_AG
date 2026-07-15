@@ -20,10 +20,10 @@ namespace Asteroids.ECS
         {
             foreach (var entity in movableFilter)
             {
-                ref var pos = ref entity.GetComponent<PositionComponent>();
-                ref var vel = ref entity.GetComponent<VelocityComponent>();
+                ref var position = ref entity.GetComponent<PositionComponent>();
+                ref var velocity = ref entity.GetComponent<VelocityComponent>();
 
-                pos.value += vel.value * deltaTime;
+                position.value += velocity.value * deltaTime;
             }
         }
 

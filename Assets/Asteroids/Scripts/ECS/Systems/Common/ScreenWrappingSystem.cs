@@ -37,24 +37,24 @@ namespace Asteroids.ECS
 
             foreach (var entity in wrappingFilter)
             {
-                ref var pos = ref entity.GetComponent<PositionComponent>();
+                ref var position = ref entity.GetComponent<PositionComponent>();
 
-                if (pos.value.x > limitX)
+                if (position.value.x > limitX)
                 {
-                    pos.value.x = -limitX;
+                    position.value.x = -limitX;
                 }
-                else if (pos.value.x < -limitX)
+                else if (position.value.x < -limitX)
                 {
-                    pos.value.x = limitX;
+                    position.value.x = limitX;
                 }
 
-                if (pos.value.y > limitY)
+                if (position.value.y > limitY)
                 {
-                    pos.value.y = -limitY;
+                    position.value.y = -limitY;
                 }
-                else if (pos.value.y < -limitY)
+                else if (position.value.y < -limitY)
                 {
-                    pos.value.y = limitY;
+                    position.value.y = limitY;
                 }
             }
         }
