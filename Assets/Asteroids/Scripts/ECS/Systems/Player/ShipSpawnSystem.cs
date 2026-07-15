@@ -1,9 +1,7 @@
 using Scellecs.Morpeh;
-using Asteroids.ECS;
-using Asteroids.Views;
 using UnityEngine;
 
-namespace Asteroids.Infrastructure
+namespace Asteroids.ECS
 {
     public class ShipSpawnSystem : ISystem
     {
@@ -25,12 +23,6 @@ namespace Asteroids.Infrastructure
 
             // Instantiate visual ship GameObject
             var shipInstance = Object.Instantiate(shipConfig.prefab, Vector3.zero, Quaternion.identity);
-            var shipView = shipInstance.GetComponent<ShipView>();
-            if (shipView == null)
-            {
-                Debug.LogError("ShipView component is missing on the Ship Prefab!");
-                return;
-            }
 
             // Create ECS entity for the player ship
             var entity = World.CreateEntity();
@@ -60,9 +52,6 @@ namespace Asteroids.Infrastructure
             ref var invul = ref entity.AddComponent<InvulnerabilityComponent>();
             invul.duration = shipConfig.invulnerabilityTime;
             invul.timer = shipConfig.invulnerabilityTime; // Start with active protection
-
-            // Link the view to the entity
-            shipView.Initialize(World, entity);
         }
 
         public void OnUpdate(float deltaTime)

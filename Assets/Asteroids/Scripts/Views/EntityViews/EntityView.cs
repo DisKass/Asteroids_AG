@@ -7,6 +7,7 @@ namespace Asteroids.Views
     {
         public World World { get; private set; }
         public Entity Entity { get; private set; }
+        public bool IsInitialized => World != null;
 
         public virtual void Initialize(World world, Entity entity)
         {

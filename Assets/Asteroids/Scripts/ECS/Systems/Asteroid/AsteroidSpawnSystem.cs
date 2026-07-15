@@ -1,9 +1,7 @@
 using Scellecs.Morpeh;
-using Asteroids.ECS;
-using Asteroids.Views;
 using UnityEngine;
 
-namespace Asteroids.Infrastructure
+namespace Asteroids.ECS
 {
     public class AsteroidSpawnSystem : ISystem
     {
@@ -66,12 +64,6 @@ namespace Asteroids.Infrastructure
 
             // Instantiate visual GameObject
             var asteroidInstance = Object.Instantiate(prefab, position, Quaternion.identity);
-            var asteroidView = asteroidInstance.GetComponent<AsteroidView>();
-            if (asteroidView == null)
-            {
-                Debug.LogError("AsteroidView component is missing on the Asteroid Prefab!");
-                return;
-            }
 
             // Create ECS entity
             var entity = World.CreateEntity();
@@ -97,9 +89,6 @@ namespace Asteroids.Infrastructure
             transformRef.value = asteroidInstance.transform;
 
             entity.AddComponent<ScreenWrapTag>();
-
-            // Link view to entity
-            asteroidView.Initialize(World, entity);
         }
 
         public void OnUpdate(float deltaTime)
