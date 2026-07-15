@@ -12,3 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7214d893c72b44342bc67397d049fbe7, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Asteroids.Infrastructure::Asteroids.Infrastructure.GameConfig
+  initialAsteroidsCount: 4
+  minAsteroidSpeed: 1
+  maxAsteroidSpeed: 2.5
+  largeAsteroidPrefab: {fileID: 3998622527819390898, guid: 33b11348f84c4624cb77ff016ccbc06a, type: 3}
+  mediumAsteroidPrefab: {fileID: 736852671545881435, guid: 823c10affb62c1c46b11d5552fa6a375, type: 3}
+  smallAsteroidPrefab: {fileID: 736852671545881435, guid: de95f32d206566149a4326346e5015ec, type: 3}

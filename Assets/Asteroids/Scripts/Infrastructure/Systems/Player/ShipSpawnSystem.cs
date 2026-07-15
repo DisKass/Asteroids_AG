@@ -46,6 +46,7 @@ namespace Asteroids.Infrastructure
             vel.value = Vector2.zero;
 
             entity.AddComponent<ShipTag>();
+            entity.AddComponent<ScreenWrapTag>();
 
             ref var transformRef = ref entity.AddComponent<TransformRefComponent>();
             transformRef.value = shipInstance.transform;
