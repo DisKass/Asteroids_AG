@@ -1,0 +1,21 @@
+{
+    "name": "Asteroids.Infrastructure",
+    "rootNamespace": "Asteroids.Infrastructure",
+    "references": [
+        "Scellecs.Morpeh",
+        "UniRx",
+        "Asteroids.ViewModels",
+        "Asteroids.ECS",
+        "Asteroids.Views",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

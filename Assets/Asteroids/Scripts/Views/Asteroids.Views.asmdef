@@ -1,0 +1,21 @@
+{
+    "name": "Asteroids.Views",
+    "rootNamespace": "Asteroids.Views",
+    "references": [
+        "UniRx",
+        "Asteroids.ViewModels",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Asteroids.ECS",
+        "Scellecs.Morpeh"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
