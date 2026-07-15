@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Asteroids.Infrastructure
+namespace Asteroids.ECS
 {
     [CreateAssetMenu(fileName = "ShipConfig", menuName = "Asteroids/ShipConfig")]
     public class ShipConfig : ScriptableObject

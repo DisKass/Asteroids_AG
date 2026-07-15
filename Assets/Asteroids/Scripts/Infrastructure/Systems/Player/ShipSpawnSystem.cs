@@ -42,10 +42,15 @@ namespace Asteroids.Infrastructure
             ref var rot = ref entity.AddComponent<RotationComponent>();
             rot.angle = 0f;
 
+            ref var vel = ref entity.AddComponent<VelocityComponent>();
+            vel.value = Vector2.zero;
+
             entity.AddComponent<ShipTag>();
 
             ref var transformRef = ref entity.AddComponent<TransformRefComponent>();
             transformRef.value = shipInstance.transform;
+
+            entity.AddComponent<InputComponent>();
 
             ref var gun = ref entity.AddComponent<GunComponent>();
             gun.fireCooldown = shipConfig.fireRate > 0f ? 1f / shipConfig.fireRate : 0.5f;

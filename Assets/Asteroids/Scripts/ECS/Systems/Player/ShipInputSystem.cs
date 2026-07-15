@@ -1,0 +1,42 @@
+using Scellecs.Morpeh;
+using UnityEngine;
+
+namespace Asteroids.ECS
+{
+    public class ShipInputSystem : ISystem
+    {
+        public World World { get; set; }
+        private Filter filter;
+        private readonly ShipConfig shipConfig;
+
+        public ShipInputSystem(ShipConfig shipConfig)
+        {
+            this.shipConfig = shipConfig;
+        }
+
+        public void OnAwake()
+        {
+            filter = World.Filter
+                .With<ShipTag>()
+                .With<InputComponent>()
+                .With<RotationComponent>()
+                .Build();
+        }
+
+        public void OnUpdate(float deltaTime)
+        {
+            foreach (var entity in filter)
+            {
+                ref var input = ref entity.GetComponent<InputComponent>();
+                ref var rot = ref entity.GetComponent<RotationComponent>();
+
+                // Rotate ship (counter-clockwise is positive angle in Unity 2D)
+                rot.angle -= input.rotation * shipConfig.rotationSpeed * deltaTime;
+            }
+        }
+
+        public void Dispose()
+        {
+        }
+    }
+}

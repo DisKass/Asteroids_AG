@@ -23,6 +23,9 @@ namespace Asteroids.Infrastructure
             
             // Register systems
             systemsGroup.AddSystem(new ShipSpawnSystem(shipConfig));
+            systemsGroup.AddSystem(new ShipInputSystem(shipConfig));
+            systemsGroup.AddSystem(new ShipThrustSystem(shipConfig));
+            systemsGroup.AddSystem(new MovementSystem());
             systemsGroup.AddSystem(new DirectViewSyncSystem());
             
             // Register the systems group in the World
