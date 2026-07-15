@@ -13,6 +13,8 @@ namespace Asteroids.ECS
         
         private Dictionary<AsteroidSize, IObjectPool<GameObject>> asteroidPools;
 
+        private Filter requestFilter;
+
         public AsteroidSpawnSystem(GameConfig gameConfig)
         {
             this.gameConfig = gameConfig;
@@ -20,6 +22,8 @@ namespace Asteroids.ECS
 
         public void OnAwake()
         {
+            requestFilter = World.Filter.With<SpawnAsteroidRequest>().Build();
+            
             mainCamera = Camera.main;
             if (mainCamera == null)
             {
@@ -109,6 +113,15 @@ namespace Asteroids.ECS
             ref var asteroid = ref entity.AddComponent<AsteroidComponent>();
             asteroid.size = size;
 
+            float radius = size switch
+            {
+                AsteroidSize.Large => gameConfig.largeAsteroidRadius,
+                AsteroidSize.Medium => gameConfig.mediumAsteroidRadius,
+                AsteroidSize.Small => gameConfig.smallAsteroidRadius,
+                _ => 1f
+            };
+            entity.AddComponent<CollisionRadiusComponent>().radius = radius;
+
             ref var transformRef = ref entity.AddComponent<TransformRefComponent>();
             transformRef.value = asteroidInstance.transform;
 
@@ -120,6 +133,12 @@ namespace Asteroids.ECS
 
         public void OnUpdate(float deltaTime)
         {
+            foreach (var entity in requestFilter)
+            {
+                ref var request = ref entity.GetComponent<SpawnAsteroidRequest>();
+                SpawnAsteroid(request.position, request.size);
+                entity.Dispose();
+            }
         }
 
         public void Dispose()

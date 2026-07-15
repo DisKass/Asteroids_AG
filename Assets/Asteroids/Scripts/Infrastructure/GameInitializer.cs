@@ -29,8 +29,9 @@ namespace Asteroids.Infrastructure
             systemsGroup.AddSystem(new ShipThrustSystem(shipConfig));
             systemsGroup.AddSystem(new ShipWeaponSystem(shipConfig));
             systemsGroup.AddSystem(new MovementSystem());
-            systemsGroup.AddSystem(new BulletLifetimeSystem());
             systemsGroup.AddSystem(new ScreenWrappingSystem());
+            systemsGroup.AddSystem(new AsteroidCollisionSystem());
+            systemsGroup.AddSystem(new BulletLifetimeSystem());
             systemsGroup.AddSystem(new DirectViewSyncSystem());
             systemsGroup.AddSystem(new EntityCleanupSystem());
             

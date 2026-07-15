@@ -39,6 +39,7 @@ namespace Asteroids.ECS
 
             entity.AddComponent<ShipTag>();
             entity.AddComponent<ScreenWrapTag>();
+            entity.AddComponent<CollisionRadiusComponent>().radius = shipConfig.shipRadius;
 
             ref var transformRef = ref entity.AddComponent<TransformRefComponent>();
             transformRef.value = shipInstance.transform;

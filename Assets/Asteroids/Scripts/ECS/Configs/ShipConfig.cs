@@ -17,6 +17,9 @@ namespace Asteroids.ECS
 
         [Header("Defense Settings")]
         public float invulnerabilityTime = 2f; // Invulnerability duration on spawn/respawn
+        public float shipRadius = 0.4f;
+
+        public float bulletRadius = 0.1f;
 
         [Header("Visual Settings")]
         public GameObject prefab;

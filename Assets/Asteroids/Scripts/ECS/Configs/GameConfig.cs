@@ -14,5 +14,10 @@ namespace Asteroids.ECS
         public GameObject largeAsteroidPrefab;
         public GameObject mediumAsteroidPrefab;
         public GameObject smallAsteroidPrefab;
+
+        [Header("Collision Settings")]
+        public float largeAsteroidRadius = 1.0f;
+        public float mediumAsteroidRadius = 0.5f;
+        public float smallAsteroidRadius = 0.25f;
     }
 }

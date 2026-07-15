@@ -75,6 +75,7 @@ namespace Asteroids.ECS
             bulletEntity.AddComponent<BulletComponent>().lifetimeRemaining = shipConfig.bulletLifetime;
             bulletEntity.AddComponent<PositionComponent>().value = shipPosition;
             bulletEntity.AddComponent<RotationComponent>().angle = shipAngle;
+            bulletEntity.AddComponent<CollisionRadiusComponent>().radius = shipConfig.bulletRadius;
 
             // Calculate velocity based on rotation (0 degrees is UP)
             var radians = shipAngle * Mathf.Deg2Rad;
