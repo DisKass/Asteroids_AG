@@ -14,5 +14,17 @@ namespace Asteroids.Views
             World = world;
             Entity = entity;
         }
+
+        public virtual void Deinitialize()
+        {
+            World = null;
+            Entity = default;
+        }
+
+        protected virtual void OnDisable()
+        {
+            // Automatically clear state when returned to pool or disabled
+            Deinitialize();
+        }
     }
 }

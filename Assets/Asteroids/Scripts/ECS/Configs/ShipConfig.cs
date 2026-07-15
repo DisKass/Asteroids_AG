@@ -11,6 +11,9 @@ namespace Asteroids.ECS
 
         [Header("Weapon Settings")]
         public float fireRate = 2f; // Shots per second
+        public float bulletSpeed = 15f;
+        public float bulletLifetime = 2f;
+        public GameObject bulletPrefab;
 
         [Header("Defense Settings")]
         public float invulnerabilityTime = 2f; // Invulnerability duration on spawn/respawn
