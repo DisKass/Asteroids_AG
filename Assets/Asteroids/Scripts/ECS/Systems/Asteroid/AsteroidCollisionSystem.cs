@@ -9,6 +9,12 @@ namespace Asteroids.ECS
         private Filter bulletFilter;
         private Filter asteroidFilter;
         private Filter shipFilter;
+        private readonly GameConfig gameConfig;
+
+        public AsteroidCollisionSystem(GameConfig gameConfig)
+        {
+            this.gameConfig = gameConfig;
+        }
 
         public void OnAwake()
         {
@@ -58,6 +64,17 @@ namespace Asteroids.ECS
 
                         ref var asteroid = ref asteroidEntity.GetComponent<AsteroidComponent>();
                         SplitAsteroid(asteroid.size, asteroidPos.value);
+
+                        // Generate score event
+                        int points = asteroid.size switch
+                        {
+                            AsteroidSize.Large => gameConfig.largeAsteroidPoints,
+                            AsteroidSize.Medium => gameConfig.mediumAsteroidPoints,
+                            AsteroidSize.Small => gameConfig.smallAsteroidPoints,
+                            _ => 0
+                        };
+                        var scoreEntity = World.CreateEntity();
+                        scoreEntity.AddComponent<ScoreEvent>().points = points;
                         
                         // Bullet is destroyed, break out of asteroid loop for this bullet
                         break;
@@ -96,7 +113,7 @@ namespace Asteroids.ECS
                     if (sqrDistance <= minDistance * minDistance)
                     {
                         // Ship hit by asteroid!
-                        shipEntity.AddComponent<DestroyTag>();
+                        shipEntity.AddComponent<RespawnTag>();
                         break;
                     }
                 }

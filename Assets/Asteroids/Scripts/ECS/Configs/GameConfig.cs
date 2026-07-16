@@ -19,5 +19,10 @@ namespace Asteroids.ECS
         public float largeAsteroidRadius = 1.0f;
         public float mediumAsteroidRadius = 0.5f;
         public float smallAsteroidRadius = 0.25f;
+
+        [Header("Scoring")]
+        public int largeAsteroidPoints = 20;
+        public int mediumAsteroidPoints = 50;
+        public int smallAsteroidPoints = 100;
     }
 }

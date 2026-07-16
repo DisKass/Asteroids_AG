@@ -1,6 +1,7 @@
 using Scellecs.Morpeh;
 using Asteroids.ECS;
 using Asteroids.Views;
+using Asteroids.ViewModels;
 using UnityEngine;
 
 namespace Asteroids.Infrastructure
@@ -9,14 +10,23 @@ namespace Asteroids.Infrastructure
     {
         [SerializeField] private GameConfig gameConfig;
         [SerializeField] private ShipConfig shipConfig;
+        [SerializeField] private Asteroids.Views.UI.GameplayHUDView hudView;
         
         private World world;
         private SystemsGroup systemsGroup;
+        private GameplayViewModel gameplayViewModel;
 
         private void Start()
         {
             // Initialize Morpeh World reference (Default is created automatically by Unity integration)
             world = World.Default;
+            
+            // Initialize ViewModel and UI
+            gameplayViewModel = new GameplayViewModel();
+            if (hudView != null)
+            {
+                hudView.Bind(gameplayViewModel);
+            }
             
             // Create a SystemsGroup to execute systems
             systemsGroup = world.CreateSystemsGroup();
@@ -30,8 +40,10 @@ namespace Asteroids.Infrastructure
             systemsGroup.AddSystem(new ShipWeaponSystem(shipConfig));
             systemsGroup.AddSystem(new MovementSystem());
             systemsGroup.AddSystem(new ScreenWrappingSystem());
-            systemsGroup.AddSystem(new AsteroidCollisionSystem());
+            systemsGroup.AddSystem(new AsteroidCollisionSystem(gameConfig));
             systemsGroup.AddSystem(new BulletLifetimeSystem());
+            systemsGroup.AddSystem(new ScoreSystem(gameplayViewModel));
+            systemsGroup.AddSystem(new GameLifeSystem(gameplayViewModel, shipConfig));
             systemsGroup.AddSystem(new DirectViewSyncSystem());
             systemsGroup.AddSystem(new EntityCleanupSystem());
             
