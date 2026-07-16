@@ -66,9 +66,21 @@ namespace Asteroids.Infrastructure
         private void OnDestroy()
         {
             // Clean up to prevent leaks in Editor / when scene reloads
-            if (world != null && systemsGroup != null)
+            if (world != null)
             {
-                world.RemoveSystemsGroup(systemsGroup);
+                if (systemsGroup != null)
+                {
+                    world.RemoveSystemsGroup(systemsGroup);
+                    systemsGroup.Dispose();
+                }
+
+                // Clean up all entities to prevent "phantom" entities when the scene reloads
+                var allEntities = world.Filter.Build();
+                foreach (var entity in allEntities)
+                {
+                    world.RemoveEntity(entity);
+                }
+                world.Commit();
             }
         }
     }
