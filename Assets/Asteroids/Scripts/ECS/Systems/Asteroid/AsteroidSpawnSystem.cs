@@ -14,6 +14,8 @@ namespace Asteroids.ECS
         private Dictionary<AsteroidSize, IObjectPool<GameObject>> asteroidPools;
 
         private Filter requestFilter;
+        private Filter asteroidFilter;
+        private Filter waveStateFilter;
 
         public AsteroidSpawnSystem(GameConfig gameConfig)
         {
@@ -23,6 +25,15 @@ namespace Asteroids.ECS
         public void OnAwake()
         {
             requestFilter = World.Filter.With<SpawnAsteroidRequest>().Build();
+            asteroidFilter = World.Filter.With<AsteroidComponent>().Build();
+            waveStateFilter = World.Filter.With<WaveStateComponent>().Build();
+            
+            // Initialize singleton wave state
+            var waveStateEntity = World.CreateEntity();
+            ref var waveState = ref waveStateEntity.AddComponent<WaveStateComponent>();
+            waveState.currentWave = 1;
+            waveState.timer = 0f;
+            waveState.isWaiting = false;
             
             mainCamera = Camera.main;
             if (mainCamera == null)
@@ -45,12 +56,17 @@ namespace Asteroids.ECS
                 { AsteroidSize.Small, CreatePool(gameConfig.smallAsteroidPrefab) }
             };
 
+            SpawnWave(gameConfig.initialAsteroidsCount);
+        }
+
+        private void SpawnWave(int count)
+        {
             float screenHeight = mainCamera.orthographicSize * 2f;
             float screenWidth = screenHeight * mainCamera.aspect;
             float halfWidth = screenWidth / 2f;
             float halfHeight = screenHeight / 2f;
 
-            for (int i = 0; i < gameConfig.initialAsteroidsCount; i++)
+            for (int i = 0; i < count; i++)
             {
                 // Generate a random position away from the center (0,0) to not spawn on the player
                 Vector2 spawnPosition;
@@ -133,11 +149,39 @@ namespace Asteroids.ECS
 
         public void OnUpdate(float deltaTime)
         {
+            // Process split requests
             foreach (var entity in requestFilter)
             {
                 ref var request = ref entity.GetComponent<SpawnAsteroidRequest>();
                 SpawnAsteroid(request.position, request.size);
                 entity.Dispose();
+            }
+
+            // Wave Logic
+            foreach (var stateEntity in waveStateFilter)
+            {
+                ref var waveState = ref stateEntity.GetComponent<WaveStateComponent>();
+                
+                if (waveState.isWaiting)
+                {
+                    waveState.timer -= deltaTime;
+                    if (waveState.timer <= 0)
+                    {
+                        waveState.currentWave++;
+                        int asteroidsToSpawn = gameConfig.initialAsteroidsCount + (waveState.currentWave - 1) * gameConfig.waveAsteroidIncrease;
+                        SpawnWave(asteroidsToSpawn);
+                        waveState.isWaiting = false;
+                    }
+                }
+                else
+                {
+                    // Check if all asteroids are destroyed
+                    if (asteroidFilter.GetLengthSlow() == 0 && requestFilter.GetLengthSlow() == 0)
+                    {
+                        waveState.isWaiting = true;
+                        waveState.timer = gameConfig.timeBetweenWaves;
+                    }
+                }
             }
         }
 

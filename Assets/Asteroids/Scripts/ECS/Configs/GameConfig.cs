@@ -9,6 +9,8 @@ namespace Asteroids.ECS
         public int initialAsteroidsCount = 4;
         public float minAsteroidSpeed = 1f;
         public float maxAsteroidSpeed = 2.5f;
+        public float timeBetweenWaves = 2.0f;
+        public int waveAsteroidIncrease = 1;
 
         [Header("Asteroid Prefabs")]
         public GameObject largeAsteroidPrefab;
