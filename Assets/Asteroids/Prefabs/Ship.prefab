@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3067481859791993886}
   - component: {fileID: 3335266135035186070}
   - component: {fileID: 6849426060327776389}
+  - component: {fileID: 8245179867072407795}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -104,3 +105,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1281bbe4c038c9478d23a827c9088ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Views::Asteroids.Views.ShipView
+--- !u!114 &8245179867072407795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7021112288737352891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb7d8c301d80eed4ab87907e5f2fcbbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Views::Asteroids.Views.ShaderWrapVisuals
+  wrapMaterialTemplate: {fileID: 2100000, guid: cab705af05ce4df4da8a692f210ad6cc, type: 2}

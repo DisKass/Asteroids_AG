@@ -26,14 +26,24 @@ namespace Asteroids.ECS
                 if (mainCamera == null) return;
             }
 
-            float screenHeight = mainCamera.orthographicSize * 2f;
+            float screenHeight;
+            if (mainCamera.orthographic)
+            {
+                screenHeight = mainCamera.orthographicSize * 2f;
+            }
+            else
+            {
+                // Assuming objects are roughly at z=0 and camera is at its Z position
+                float distance = Mathf.Abs(mainCamera.transform.position.z);
+                screenHeight = 2.0f * distance * Mathf.Tan(mainCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            }
             float screenWidth = screenHeight * mainCamera.aspect;
             float halfWidth = screenWidth / 2f;
             float halfHeight = screenHeight / 2f;
-            float margin = 0.8f; // Off-screen threshold before wrapping
 
-            float limitX = halfWidth + margin;
-            float limitY = halfHeight + margin;
+            // Using exactly half dimensions for seamless wrapping with shaders
+            float limitX = halfWidth;
+            float limitY = halfHeight;
 
             foreach (var entity in wrappingFilter)
             {
@@ -41,20 +51,20 @@ namespace Asteroids.ECS
 
                 if (position.value.x > limitX)
                 {
-                    position.value.x = -limitX;
+                    position.value.x -= screenWidth;
                 }
                 else if (position.value.x < -limitX)
                 {
-                    position.value.x = limitX;
+                    position.value.x += screenWidth;
                 }
 
                 if (position.value.y > limitY)
                 {
-                    position.value.y = -limitY;
+                    position.value.y -= screenHeight;
                 }
                 else if (position.value.y < -limitY)
                 {
-                    position.value.y = limitY;
+                    position.value.y += screenHeight;
                 }
             }
         }

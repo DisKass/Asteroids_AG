@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2035683644839347106}
   - component: {fileID: 1526141808438513147}
   - component: {fileID: 945649569871558804}
+  - component: {fileID: 6775398991873199867}
   m_Layer: 0
   m_Name: Asteroid_Large
   m_TagString: Untagged
@@ -104,3 +105,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61d0ca4599a790b45a41a6364c5f98b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Views::Asteroids.Views.AsteroidView
+--- !u!114 &6775398991873199867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3998622527819390898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb7d8c301d80eed4ab87907e5f2fcbbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Views::Asteroids.Views.ShaderWrapVisuals
+  wrapMaterialTemplate: {fileID: 2100000, guid: cab705af05ce4df4da8a692f210ad6cc, type: 2}
