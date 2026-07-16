@@ -16,8 +16,12 @@ namespace Asteroids.ECS
             this.gameConfig = gameConfig;
         }
 
+        private Camera mainCamera;
+
         public void OnAwake()
         {
+            mainCamera = Camera.main;
+
             bulletFilter = World.Filter
                 .With<BulletComponent>()
                 .With<PositionComponent>()
@@ -42,6 +46,24 @@ namespace Asteroids.ECS
 
         public void OnUpdate(float deltaTime)
         {
+            if (mainCamera == null)
+            {
+                mainCamera = Camera.main;
+                if (mainCamera == null) return;
+            }
+
+            float screenHeight;
+            if (mainCamera.orthographic)
+            {
+                screenHeight = mainCamera.orthographicSize * 2f;
+            }
+            else
+            {
+                float distance = Mathf.Abs(mainCamera.transform.position.z);
+                screenHeight = 2.0f * distance * Mathf.Tan(mainCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            }
+            float screenWidth = screenHeight * mainCamera.aspect;
+
             // Check Bullet vs Asteroid collisions
             foreach (var bulletEntity in bulletFilter)
             {
@@ -53,7 +75,7 @@ namespace Asteroids.ECS
                     ref var asteroidPos = ref asteroidEntity.GetComponent<PositionComponent>();
                     ref var asteroidCol = ref asteroidEntity.GetComponent<CollisionRadiusComponent>();
 
-                    float sqrDistance = (bulletPos.value - asteroidPos.value).sqrMagnitude;
+                    float sqrDistance = GetWrappedSqrDistance(bulletPos.value, asteroidPos.value, screenWidth, screenHeight);
                     float minDistance = bulletCol.radius + asteroidCol.radius;
 
                     if (sqrDistance <= minDistance * minDistance)
@@ -116,7 +138,7 @@ namespace Asteroids.ECS
                     ref var asteroidPos = ref asteroidEntity.GetComponent<PositionComponent>();
                     ref var asteroidCol = ref asteroidEntity.GetComponent<CollisionRadiusComponent>();
 
-                    float sqrDistance = (shipPos.value - asteroidPos.value).sqrMagnitude;
+                    float sqrDistance = GetWrappedSqrDistance(shipPos.value, asteroidPos.value, screenWidth, screenHeight);
                     float minDistance = shipCol.radius + asteroidCol.radius;
 
                     if (sqrDistance <= minDistance * minDistance)
@@ -135,6 +157,24 @@ namespace Asteroids.ECS
                     }
                 }
             }
+        }
+
+        private float GetWrappedSqrDistance(Vector2 pos1, Vector2 pos2, float screenWidth, float screenHeight)
+        {
+            float dx = Mathf.Abs(pos1.x - pos2.x);
+            float dy = Mathf.Abs(pos1.y - pos2.y);
+
+            if (dx > screenWidth / 2f)
+            {
+                dx = screenWidth - dx;
+            }
+
+            if (dy > screenHeight / 2f)
+            {
+                dy = screenHeight - dy;
+            }
+
+            return dx * dx + dy * dy;
         }
 
         private void SplitAsteroid(AsteroidSize size, Vector2 position)
