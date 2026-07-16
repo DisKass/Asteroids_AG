@@ -82,6 +82,10 @@ namespace Asteroids.ECS
             var direction = new Vector2(-Mathf.Sin(radians), Mathf.Cos(radians));
             bulletEntity.AddComponent<VelocityComponent>().value = direction * shipConfig.bulletSpeed;
 
+            // Trigger Shoot Audio
+            var audioEntity = World.CreateEntity();
+            audioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.Shoot;
+
             // Instantiate/Get GameObject from pool and link it to the entity
             // Note: ViewBindingSystem will take over initialization since Deinitialize was called on release
             var bulletObj = bulletPool.Get();

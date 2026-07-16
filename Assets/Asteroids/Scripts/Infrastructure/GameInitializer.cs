@@ -11,6 +11,7 @@ namespace Asteroids.Infrastructure
         [SerializeField] private GameConfig gameConfig;
         [SerializeField] private ShipConfig shipConfig;
         [SerializeField] private Asteroids.Views.UI.GameplayHUDView hudView;
+        [SerializeField] private AudioManager audioManager;
         
         private World world;
         private SystemsGroup systemsGroup;
@@ -44,6 +45,7 @@ namespace Asteroids.Infrastructure
             systemsGroup.AddSystem(new BulletLifetimeSystem());
             systemsGroup.AddSystem(new ScoreSystem(gameplayViewModel));
             systemsGroup.AddSystem(new GameLifeSystem(gameplayViewModel, shipConfig));
+            systemsGroup.AddSystem(new AudioSystem(audioManager));
             systemsGroup.AddSystem(new DirectViewSyncSystem());
             systemsGroup.AddSystem(new EntityCleanupSystem());
             

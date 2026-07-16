@@ -65,6 +65,10 @@ namespace Asteroids.ECS
                         ref var asteroid = ref asteroidEntity.GetComponent<AsteroidComponent>();
                         SplitAsteroid(asteroid.size, asteroidPos.value);
 
+                        // Trigger Asteroid Explosion Audio
+                        var explodeAudioEntity = World.CreateEntity();
+                        explodeAudioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.AsteroidExplosion;
+
                         // Generate score event
                         int points = asteroid.size switch
                         {
@@ -114,6 +118,11 @@ namespace Asteroids.ECS
                     {
                         // Ship hit by asteroid!
                         shipEntity.AddComponent<RespawnTag>();
+
+                        // Trigger Ship Explosion Audio
+                        var explodeAudioEntity = World.CreateEntity();
+                        explodeAudioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.ShipExplosion;
+
                         break;
                     }
                 }
