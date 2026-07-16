@@ -59,26 +59,31 @@ namespace Asteroids.ECS
                     if (sqrDistance <= minDistance * minDistance)
                     {
                         // Collision detected!
-                        bulletEntity.AddComponent<DestroyTag>();
-                        asteroidEntity.AddComponent<DestroyTag>();
-
-                        ref var asteroid = ref asteroidEntity.GetComponent<AsteroidComponent>();
-                        SplitAsteroid(asteroid.size, asteroidPos.value);
-
-                        // Trigger Asteroid Explosion Audio
-                        var explodeAudioEntity = World.CreateEntity();
-                        explodeAudioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.AsteroidExplosion;
-
-                        // Generate score event
-                        int points = asteroid.size switch
+                        if (!bulletEntity.Has<DestroyTag>())
+                            bulletEntity.AddComponent<DestroyTag>();
+                        
+                        if (!asteroidEntity.Has<DestroyTag>())
                         {
-                            AsteroidSize.Large => gameConfig.largeAsteroidPoints,
-                            AsteroidSize.Medium => gameConfig.mediumAsteroidPoints,
-                            AsteroidSize.Small => gameConfig.smallAsteroidPoints,
-                            _ => 0
-                        };
-                        var scoreEntity = World.CreateEntity();
-                        scoreEntity.AddComponent<ScoreEvent>().points = points;
+                            asteroidEntity.AddComponent<DestroyTag>();
+
+                            ref var asteroid = ref asteroidEntity.GetComponent<AsteroidComponent>();
+                            SplitAsteroid(asteroid.size, asteroidPos.value);
+
+                            // Trigger Asteroid Explosion Audio
+                            var explodeAudioEntity = World.CreateEntity();
+                            explodeAudioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.AsteroidExplosion;
+
+                            // Generate score event
+                            int points = asteroid.size switch
+                            {
+                                AsteroidSize.Large => gameConfig.largeAsteroidPoints,
+                                AsteroidSize.Medium => gameConfig.mediumAsteroidPoints,
+                                AsteroidSize.Small => gameConfig.smallAsteroidPoints,
+                                _ => 0
+                            };
+                            var scoreEntity = World.CreateEntity();
+                            scoreEntity.AddComponent<ScoreEvent>().points = points;
+                        }
                         
                         // Bullet is destroyed, break out of asteroid loop for this bullet
                         break;
@@ -117,11 +122,14 @@ namespace Asteroids.ECS
                     if (sqrDistance <= minDistance * minDistance)
                     {
                         // Ship hit by asteroid!
-                        shipEntity.AddComponent<RespawnTag>();
+                        if (!shipEntity.Has<RespawnTag>())
+                        {
+                            shipEntity.AddComponent<RespawnTag>();
 
-                        // Trigger Ship Explosion Audio
-                        var explodeAudioEntity = World.CreateEntity();
-                        explodeAudioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.ShipExplosion;
+                            // Trigger Ship Explosion Audio
+                            var explodeAudioEntity = World.CreateEntity();
+                            explodeAudioEntity.AddComponent<AudioEventComponent>().eventType = AudioEventType.ShipExplosion;
+                        }
 
                         break;
                     }
