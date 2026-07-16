@@ -3,6 +3,7 @@ using Asteroids.ECS;
 using Asteroids.Views;
 using Asteroids.ViewModels;
 using UnityEngine;
+using UniRx;
 
 namespace Asteroids.Infrastructure
 {
@@ -28,6 +29,12 @@ namespace Asteroids.Infrastructure
             {
                 hudView.Bind(gameplayViewModel);
             }
+
+            // Handle Restart Event
+            gameplayViewModel.RestartGameCommand.Subscribe(_ => 
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            }).AddTo(this);
             
             // Create a SystemsGroup to execute systems
             systemsGroup = world.CreateSystemsGroup();
@@ -45,6 +52,7 @@ namespace Asteroids.Infrastructure
             systemsGroup.AddSystem(new BulletLifetimeSystem());
             systemsGroup.AddSystem(new ScoreSystem(gameplayViewModel));
             systemsGroup.AddSystem(new GameLifeSystem(gameplayViewModel, shipConfig));
+            systemsGroup.AddSystem(new GameFlowSystem(gameplayViewModel));
             systemsGroup.AddSystem(new AudioSystem(audioManager));
             systemsGroup.AddSystem(new DirectViewSyncSystem());
             systemsGroup.AddSystem(new EntityCleanupSystem());

@@ -8,6 +8,8 @@ namespace Asteroids.ViewModels
         public ReactiveProperty<int> Lives { get; } = new ReactiveProperty<int>(3);
         public ReactiveProperty<bool> IsGameOver { get; } = new ReactiveProperty<bool>(false);
 
+        public ReactiveCommand RestartGameCommand { get; } = new ReactiveCommand();
+
         public void Reset()
         {
             Score.Value = 0;

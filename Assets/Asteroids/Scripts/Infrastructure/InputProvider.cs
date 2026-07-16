@@ -14,6 +14,7 @@ namespace Asteroids.Infrastructure
 
         private World world;
         private Filter shipFilter;
+        private Filter globalInputFilter;
 
         private void Start()
         {
@@ -35,6 +36,15 @@ namespace Asteroids.Infrastructure
                 .With<ShipTag>()
                 .With<InputComponent>()
                 .Build();
+
+            // Filter for global inputs
+            globalInputFilter = world.Filter.With<GlobalInputComponent>().Build();
+
+            // Create global input singleton if it doesn't exist yet
+            if (globalInputFilter.GetLengthSlow() == 0)
+            {
+                world.CreateEntity().AddComponent<GlobalInputComponent>();
+            }
         }
 
         private void Update()
@@ -42,6 +52,7 @@ namespace Asteroids.Infrastructure
             float rotation = 0f;
             float thrust = 0f;
             bool isShooting = false;
+            bool isFirePressedThisFrame = false;
 
             if (moveAction != null)
             {
@@ -53,6 +64,14 @@ namespace Asteroids.Infrastructure
             if (fireAction != null)
             {
                 isShooting = fireAction.IsPressed();
+                isFirePressedThisFrame = fireAction.WasPressedThisFrame();
+            }
+
+            // Sync global inputs
+            foreach (var entity in globalInputFilter)
+            {
+                ref var globalInput = ref entity.GetComponent<GlobalInputComponent>();
+                globalInput.firePressedThisFrame = isFirePressedThisFrame;
             }
 
             // Sync inputs to the ECS ship entity
