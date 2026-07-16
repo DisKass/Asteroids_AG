@@ -30,10 +30,10 @@ namespace Asteroids.ECS
             float screenWidth = screenHeight * mainCamera.aspect;
             float halfWidth = screenWidth / 2f;
             float halfHeight = screenHeight / 2f;
-            float margin = 0.8f; // Off-screen threshold before wrapping
 
-            float limitX = halfWidth + margin;
-            float limitY = halfHeight + margin;
+            // Using exactly half dimensions for seamless wrapping with ghosts
+            float limitX = halfWidth;
+            float limitY = halfHeight;
 
             foreach (var entity in wrappingFilter)
             {
@@ -41,20 +41,20 @@ namespace Asteroids.ECS
 
                 if (position.value.x > limitX)
                 {
-                    position.value.x = -limitX;
+                    position.value.x -= screenWidth;
                 }
                 else if (position.value.x < -limitX)
                 {
-                    position.value.x = limitX;
+                    position.value.x += screenWidth;
                 }
 
                 if (position.value.y > limitY)
                 {
-                    position.value.y = -limitY;
+                    position.value.y -= screenHeight;
                 }
                 else if (position.value.y < -limitY)
                 {
-                    position.value.y = limitY;
+                    position.value.y += screenHeight;
                 }
             }
         }
